@@ -1,0 +1,82 @@
+id: loan-approval
+name: Loan Application Approval
+version: 1
+description: "Processes loan applications through validation, credit checks, and external verification"
+
+inputSchema:
+  type: object
+  required:
+    - applicantName
+    - income
+    - creditScore
+    - loanAmount
+  properties:
+    applicantName:
+      type: string
+      minLength: 2
+    income:
+      type: number
+      minimum: 0
+    creditScore:
+      type: number
+      minimum: 300
+      maximum: 850
+    loanAmount:
+      type: number
+      minimum: 1000
+    employmentStatus:
+      type: string
+      enum: [employed, self-employed, unemployed, retired]
+
+stages:
+  - id: validation
+    name: Input Validation & Mandatory Checks
+    type: rules-evaluation
+    rules:
+      - mandatory-fields-loan
+      - income-threshold
+    onPass: credit-check
+    onFail: rejected
+
+  - id: credit-check
+    name: Credit Score Evaluation
+    type: rules-evaluation
+    rules:
+      - credit-score-check
+      - debt-to-income-ratio
+    onPass: external-verification
+    onFail: manual-review
+
+  - id: external-verification
+    name: External Credit Bureau Verification
+    type: external-dependency
+    dependency: credit-bureau-api
+    retryPolicy:
+      maxRetries: 3
+      backoffMs: 1000
+      backoffMultiplier: 2
+    onPass: final-decision
+    onFail: manual-review
+
+  - id: final-decision
+    name: Final Loan Decision
+    type: rules-evaluation
+    rules:
+      - loan-amount-limit
+    onPass: approved
+    onFail: manual-review
+
+  - id: approved
+    name: Application Approved
+    type: terminal
+    status: approved
+
+  - id: rejected
+    name: Application Rejected
+    type: terminal
+    status: rejected
+
+  - id: manual-review
+    name: Manual Review Required
+    type: terminal
+    status: manual-review

@@ -1,0 +1,59 @@
+rules:
+  - id: mandatory-fields-loan
+    name: Mandatory Fields Check
+    type: mandatory
+    description: "Ensures all required loan application fields are present and non-empty"
+    fields:
+      - applicantName
+      - income
+      - creditScore
+      - loanAmount
+
+  - id: income-threshold
+    name: Minimum Income Requirement
+    type: threshold
+    description: "Applicant must meet minimum income requirement"
+    field: income
+    operator: ">="
+    value: 25000
+    message: "Annual income must be at least $25,000"
+
+  - id: credit-score-check
+    name: Credit Score Evaluation
+    type: conditional
+    description: "Evaluates credit score against tiered thresholds"
+    conditions:
+      - if:
+          field: creditScore
+          operator: ">="
+          value: 700
+        result: pass
+        message: "Excellent credit score"
+      - if:
+          field: creditScore
+          operator: ">="
+          value: 550
+        result: pass
+        message: "Fair credit score - additional review recommended"
+      - else:
+          result: fail
+          message: "Credit score below minimum threshold of 550"
+
+  - id: debt-to-income-ratio
+    name: Debt-to-Income Ratio Check
+    type: computed
+    description: "Ensures loan amount does not exceed 5x annual income"
+    expression: "loanAmount <= income * 5"
+    fields:
+      - loanAmount
+      - income
+    message: "Loan amount must not exceed 5x annual income"
+
+  - id: loan-amount-limit
+    name: Loan Amount Limit
+    type: threshold
+    description: "Maximum individual loan amount cap"
+    field: loanAmount
+    operator: "<="
+    value: 1000000
+    message: "Loan amount exceeds maximum limit of $1,000,000"

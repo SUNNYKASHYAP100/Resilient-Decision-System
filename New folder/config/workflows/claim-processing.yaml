@@ -1,0 +1,85 @@
+id: claim-processing
+name: Insurance Claim Processing
+version: 1
+description: "Processes insurance claims through document verification, amount evaluation, and fraud checks"
+
+inputSchema:
+  type: object
+  required:
+    - claimantName
+    - policyNumber
+    - claimAmount
+    - claimType
+    - incidentDate
+  properties:
+    claimantName:
+      type: string
+      minLength: 2
+    policyNumber:
+      type: string
+      pattern: "^POL-[0-9]{6,}$"
+    claimAmount:
+      type: number
+      minimum: 0
+    claimType:
+      type: string
+      enum: [medical, auto, property, life]
+    incidentDate:
+      type: string
+    description:
+      type: string
+    hasDocumentation:
+      type: boolean
+
+stages:
+  - id: validation
+    name: Claim Validation
+    type: rules-evaluation
+    rules:
+      - mandatory-fields-claim
+      - policy-format-check
+    onPass: document-check
+    onFail: rejected
+
+  - id: document-check
+    name: Document Verification
+    type: rules-evaluation
+    rules:
+      - documentation-check
+    onPass: amount-evaluation
+    onFail: manual-review
+
+  - id: amount-evaluation
+    name: Claim Amount Evaluation
+    type: rules-evaluation
+    rules:
+      - claim-amount-threshold
+      - claim-type-limits
+    onPass: fraud-check
+    onFail: manual-review
+
+  - id: fraud-check
+    name: External Fraud Detection
+    type: external-dependency
+    dependency: fraud-detection-api
+    retryPolicy:
+      maxRetries: 2
+      backoffMs: 1500
+      backoffMultiplier: 2
+    onPass: approved
+    onFail: manual-review
+
+  - id: approved
+    name: Claim Approved
+    type: terminal
+    status: approved
+
+  - id: rejected
+    name: Claim Rejected
+    type: terminal
+    status: rejected
+
+  - id: manual-review
+    name: Manual Review Required
+    type: terminal
+    status: manual-review

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resilient Decision System</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>DecisionNet</span>
+        </div>
+        <nav class="nav-menu">
+            <button class="nav-item active" data-view="dashboard">Dashboard</button>
+            <button class="nav-item" data-view="new-request">New Request</button>
+            <button class="nav-item" data-view="workflows">Workflows</button>
+        </nav>
+        <div class="stats-card">
+            <h4>System Health</h4>
+            <div class="stat-row">
+                <span>API Status</span>
+                <span class="badge badge-success">Online</span>
+            </div>
+            <div class="stat-row">
+                <span>Workflows Running</span>
+                <span id="active-count">0</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- View: Dashboard (List Requests) -->
+        <section id="view-dashboard" class="view active">
+            <header class="view-header">
+                <h2>Recent Requests</h2>
+                <div class="actions">
+                    <button class="btn btn-secondary" onclick="app.refreshDashboard()">Refresh</button>
+                    <button class="btn btn-primary" onclick="app.switchView('new-request')">New Request</button>
+                </div>
+            </header>
+            
+            <div class="table-container">
+                <table id="requests-table">
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Workflow</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requests-list">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+                <div id="empty-state" class="empty-state hidden">
+                    <p>No requests found. Create a new request to get started.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: New Request -->
+        <section id="view-new-request" class="view hidden">
+            <header class="view-header">
+                <h2>Submit Request</h2>
+            </header>
+            
+            <div class="card form-card">
+                <form id="submission-form">
+                    <div class="form-group">
+                        <label for="workflow-select">Select Workflow</label>
+                        <select id="workflow-select" required>
+                            <option value="">-- Loading workflows --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="idempotency-key">Idempotency Key (Optional)</label>
+                        <input type="text" id="idempotency-key" placeholder="e.g. req-12345 (to test duplicate prevention)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="payload-input">JSON Payload</label>
+                        <textarea id="payload-input" rows="12" placeholder="{}" required></textarea>
+                        <small id="schema-hint" class="hint">Select a workflow to see its expected schema.</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="app.fillSampleData()">Fill Sample Data</button>
+                        <button type="submit" class="btn btn-primary" id="btn-submit">Execute Workflow</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- View: Request Detail (Audit Trail) -->
+        <section id="view-request-detail" class="view hidden">
+            <header class="view-header">
+                <h2>Request Details <span id="detail-id-label" class="dim"></span></h2>
+                <button class="btn btn-secondary" onclick="app.switchView('dashboard')">Back</button>
+            </header>
+            
+            <div class="layout-grid-2">
+                <!-- Left: Status card -->
+                <div class="card status-card">
+                    <h3>Current Status</h3>
+                    <div class="status-big">
+                        <span id="detail-status-badge" class="badge badge-lg">Loading...</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span>Workflow:</span>
+                        <strong id="detail-workflow">-</strong>
+                    </div>
+                    <div class="detail-row">
+                        <span>Created:</span>
+                        <strong id="detail-created">-</strong>
+                    </div>
+
+                    <div class="actions mt-2" id="detail-actions">
+                        <!-- Retry button injected here if failed -->
+                    </div>
+
+                    <div class="input-data-preview mt-2">
+                        <h4>Input Data</h4>
+                        <pre id="detail-input-json">{}</pre>
+                    </div>
+                </div>
+
+                <!-- Right: Audit Trail -->
+                <div class="card audit-card">
+                    <div class="card-header-flex">
+                        <h3>Audit Trail</h3>
+                        <button class="btn btn-sm btn-secondary" onclick="app.toggleExplainMode()">Toggle Explanation</button>
+                    </div>
+                    
+                    <!-- Raw JSON list view -->
+                    <div id="audit-timeline" class="audit-timeline">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Human readable explanation view -->
+                    <div id="audit-explanation" class="audit-explanation hidden">
+                        <pre id="explain-text">Loading explanation...</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Workflows -->
+        <section id="view-workflows" class="view hidden">
+            <header class="view-header">
+                <h2>Configured Workflows</h2>
+                <button class="btn btn-secondary" onclick="app.loadWorkflows()">Refresh</button>
+            </header>
+            <div class="grid-cards" id="workflows-grid">
+               <!-- Populated by JS -->
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Notification Toast -->
+<div id="notification-toast" class="toast">
+    <div class="toast-content" id="toast-message">Notification</div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

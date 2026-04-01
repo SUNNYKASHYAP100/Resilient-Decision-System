@@ -1,0 +1,86 @@
+id: vendor-approval
+name: Vendor Approval Workflow
+version: 1
+description: "Processes vendor registration applications through compliance, financial, and registry checks"
+
+inputSchema:
+  type: object
+  required:
+    - companyName
+    - registrationNumber
+    - annualRevenue
+    - country
+    - contactEmail
+  properties:
+    companyName:
+      type: string
+      minLength: 2
+    registrationNumber:
+      type: string
+      minLength: 5
+    annualRevenue:
+      type: number
+      minimum: 0
+    country:
+      type: string
+    contactEmail:
+      type: string
+      format: email
+    hasComplianceCert:
+      type: boolean
+    yearsInBusiness:
+      type: number
+      minimum: 0
+
+stages:
+  - id: validation
+    name: Vendor Application Validation
+    type: rules-evaluation
+    rules:
+      - mandatory-fields-vendor
+      - revenue-threshold
+    onPass: compliance-check
+    onFail: rejected
+
+  - id: compliance-check
+    name: Compliance Certification Check
+    type: rules-evaluation
+    rules:
+      - compliance-cert-check
+      - country-sanctions-check
+    onPass: registry-verification
+    onFail: manual-review
+
+  - id: registry-verification
+    name: External Business Registry Verification
+    type: external-dependency
+    dependency: business-registry-api
+    retryPolicy:
+      maxRetries: 3
+      backoffMs: 2000
+      backoffMultiplier: 1.5
+    onPass: financial-assessment
+    onFail: manual-review
+
+  - id: financial-assessment
+    name: Financial Assessment
+    type: rules-evaluation
+    rules:
+      - financial-stability-check
+    onPass: approved
+    onFail: manual-review
+
+  - id: approved
+    name: Vendor Approved
+    type: terminal
+    status: approved
+
+  - id: rejected
+    name: Vendor Rejected
+    type: terminal
+    status: rejected
+
+  - id: manual-review
+    name: Manual Review Required
+    type: terminal
+    status: manual-review

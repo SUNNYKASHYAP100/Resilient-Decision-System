@@ -1,0 +1,501 @@
+﻿node.exe : FAIL 
+tests/unit/RulesEngine.test.js
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" 
+"C:\Users\Pankaj\AppData\Roaming ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified 
+   : (FAIL tests/unit/RulesEngine.test.js  
+  :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeComman 
+   dError
+ 
+  RulesEngine
+    ├ù Loads rules correctly (7 ms)
+    ├ù Evaluates mandatory fields (2 ms)
+    ├ù Evaluates threshold rule (1 ms)
+    ├ù Evaluates conditional rule (1 ms)
+    ├ù Evaluates computed rule (3 ms)
+    ΓêÜ Evaluating unknown rule
+
+  ΓùÅ RulesEngine ΓÇ║ Loads rules correctly
+
+    
+expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    [0m [90m 11 |[39m     
+test([32m'Loads rules 
+correctly'[39m[33m,[39m () [33m=>[39m 
+{
+     [90m 12 |[39m         
+[36mconst[39m rules [33m=[39m 
+engine[33m.[39mgetAllRules()[33m;[39m
+    [31m[1m>[22m[39m[90m 13 |[39m    
+     expect(rules[33m.[39mlength)[33m.[
+39mtoBeGreaterThan([35m0[39m)[33m;[39m
+     [90m    |[39m                       
+       [31m[1m^[22m[39m
+     [90m 14 |[39m         
+     [90m 15 |[39m         
+[36mconst[39m rule [33m=[39m engine[33
+m.[39mgetRule([32m'income-threshold'[39m
+)[33m;[39m
+     [90m 16 |[39m         expect(rule)[
+33m.[39mtoBeDefined()[33m;[39m[0m
+
+      at Object.toBeGreaterThan 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../tests/unit/RulesEngine.test.js:13
+:30)
+
+  ΓùÅ RulesEngine ΓÇ║ Evaluates mandatory 
+fields
+
+    expect(received).toBe(expected) // 
+Object.is equality
+
+    Expected: true
+    Received: false
+
+    [0m [90m 27 |[39m         
+     [90m 28 |[39m         
+[36mconst[39m result [33m=[39m engine[
+33m.[39mevaluate([[32m'mandatory-fields-l
+oan'[39m][33m,[39m inputData)[33m;[39m
+    [31m[1m>[22m[39m[90m 29 |[39m    
+     expect(result[33m.[39mpassed)[33m.
+[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m    |[39m                       
+        [31m[1m^[22m[39m
+     [90m 30 |[39m
+     [90m 31 |[39m         
+[36mconst[39m failingData [33m=[39m { 
+applicantName[33m:[39m [32m'Test'[39m 
+}[33m;[39m
+     [90m 32 |[39m         
+[36mconst[39m failResult [33m=[39m engi
+ne[33m.[39mevaluate([[32m'mandatory-fiel
+ds-loan'[39m][33m,[39m 
+failingData)[33m;[39m[0m
+
+      at Object.toBe 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../tests/unit/RulesEngine.test.js:29
+:31)
+
+  ΓùÅ RulesEngine ΓÇ║ Evaluates threshold 
+rule
+
+    expect(received).toBe(expected) // 
+Object.is equality
+
+    Expected: true
+    Received: false
+
+    [0m [90m 38 |[39m         
+[36mconst[39m passData [33m=[39m { 
+income[33m:[39m [35m30000[39m 
+}[33m;[39m
+     [90m 39 |[39m         
+[36mconst[39m passResult [33m=[39m engi
+ne[33m.[39mevaluate([[32m'income-thresho
+ld'[39m][33m,[39m passData)[33m;[39m
+    [31m[1m>[22m[39m[90m 40 |[39m    
+     expect(passResult[33m.[39mpassed)[3
+3m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m    |[39m                       
+            [31m[1m^[22m[39m
+     [90m 41 |[39m
+     [90m 42 |[39m         
+[36mconst[39m failData [33m=[39m { 
+income[33m:[39m [35m20000[39m 
+}[33m;[39m
+     [90m 43 |[39m         
+[36mconst[39m failResult [33m=[39m engi
+ne[33m.[39mevaluate([[32m'income-thresho
+ld'[39m][33m,[39m 
+failData)[33m;[39m[0m
+
+      at Object.toBe 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../tests/unit/RulesEngine.test.js:40
+:35)
+
+  ΓùÅ RulesEngine ΓÇ║ Evaluates 
+conditional rule
+
+    expect(received).toBe(expected) // 
+Object.is equality
+
+    Expected: true
+    Received: false
+
+    [0m [90m 47 |[39m     
+test([32m'Evaluates conditional 
+rule'[39m[33m,[39m () [33m=>[39m {
+     [90m 48 |[39m         [90m// >= 
+700 passes[39m
+    [31m[1m>[22m[39m[90m 49 |[39m    
+     expect(engine[33m.[39mevaluate([[32
+m'credit-score-check'[39m][33m,[39m { 
+creditScore[33m:[39m [35m750[39m })[33
+m.[39mpassed)[33m.[39mtoBe([36mtrue[39
+m)[33m;[39m
+     [90m    |[39m                       
+                                           
+                    [31m[1m^[22m[39m
+     [90m 50 |[39m         [90m// >= 
+550 passes but gives warning[39m
+     [90m 51 |[39m         expect(engine
+[33m.[39mevaluate([[32m'credit-score-chec
+k'[39m][33m,[39m { 
+creditScore[33m:[39m [35m600[39m })[33
+m.[39mpassed)[33m.[39mtoBe([36mtrue[39
+m)[33m;[39m
+     [90m 52 |[39m         [90m// < 550 
+fails[39m[0m
+
+      at Object.toBe 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../tests/unit/RulesEngine.test.js:49
+:86)
+
+  ΓùÅ RulesEngine ΓÇ║ Evaluates computed 
+rule
+
+    expect(received).toBe(expected) // 
+Object.is equality
+
+    Expected: true
+    Received: false
+
+    [0m [90m 56 |[39m     
+test([32m'Evaluates computed 
+rule'[39m[33m,[39m () [33m=>[39m {
+     [90m 57 |[39m         [90m// Loan 
+<= Income * 5[39m
+    [31m[1m>[22m[39m[90m 58 |[39m    
+     expect(engine[33m.[39mevaluate([[32
+m'debt-to-income-ratio'[39m][33m,[39m { 
+loanAmount[33m:[39m 
+[35m100000[39m[33m,[39m 
+income[33m:[39m [35m25000[39m })[33m.
+[39mpassed)[33m.[39mtoBe([36mtrue[39m)
+[33m;[39m
+     [90m    |[39m                       
+                                           
+                                       
+[31m[1m^[22m[39m
+     [90m 59 |[39m         expect(engine
+[33m.[39mevaluate([[32m'debt-to-income-ra
+tio'[39m][33m,[39m { 
+loanAmount[33m:[39m 
+[35m150000[39m[33m,[39m 
+income[33m:[39m [35m25000[39m })[33m.
+[39mpassed)[33m.[39mtoBe([36mfalse[39m)
+[33m;[39m
+     [90m 60 |[39m     })[33m;[39m
+     [90m 61 |[39m[0m
+
+      at Object.toBe 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../tests/unit/RulesEngine.test.js:58
+:105)
+
+PASS tests/unit/StateManager.test.js
+  StateManager
+    ΓêÜ Creates request with initial state 
+(21 ms)
+    ΓêÜ Updates status and tracks history 
+(2 ms)
+    ΓêÜ Query requests by filters (3 ms)
+
+PASS tests/unit/IdempotencyManager.test.js
+  IdempotencyManager
+    ΓêÜ Sets and retrieves a cached 
+response (14 ms)
+    ΓêÜ Returns null for missing key
+    ΓêÜ Expires keys based on TTL (161 ms)
+
+FAIL tests/unit/WorkflowExecutor.test.js
+  WorkflowExecutor
+    ├ù Loads workflows correctly (17 ms)
+    ├ù Validates workflow input schema (2 
+ms)
+    ├ù Executes happy path through 
+terminal state (2 ms)
+    ├ù Routes to manual review on failed 
+rule (2 ms)
+    ├ù Routes to rejected on initial 
+validation fail (1 ms)
+    ├ù Handles external dependency failure 
+and retry (1 ms)
+
+  ΓùÅ WorkflowExecutor ΓÇ║ Loads workflows 
+correctly
+
+    
+expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    [0m [90m 31 |[39m     
+test([32m'Loads workflows 
+correctly'[39m[33m,[39m () [33m=>[39m 
+{
+     [90m 32 |[39m         
+[36mconst[39m workflows [33m=[39m execu
+tor[33m.[39mgetAllWorkflows()[33m;[39m
+    [31m[1m>[22m[39m[90m 33 |[39m    
+     expect(workflows[33m.[39mlength)[33
+m.[39mtoBeGreaterThan([35m0[39m)[33m;[
+39m
+     [90m    |[39m                       
+           [31m[1m^[22m[39m
+     [90m 34 |[39m         expect(executo
+r[33m.[39mgetWorkflow([32m'loan-approval
+'[39m))[33m.[39mtoBeDefined()[33m;[39m
+     [90m 35 |[39m     })[33m;[39m
+     [90m 36 |[39m[0m
+
+      at Object.toBeGreaterThan 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../tests/unit/WorkflowExecutor.test.
+js:33:34)
+
+  ΓùÅ WorkflowExecutor ΓÇ║ Validates 
+workflow input schema
+
+    expect(received).toBe(expected) // 
+Object.is equality
+
+    Expected: true
+    Received: false
+
+    [0m [90m 44 |[39m
+     [90m 45 |[39m         
+[36mconst[39m result [33m=[39m executor
+[33m.[39mvalidateInput([32m'loan-approva
+l'[39m[33m,[39m validData)[33m;[39m
+    [31m[1m>[22m[39m[90m 46 |[39m    
+     expect(result[33m.[39mvalid)[33m.[
+39mtoBe([36mtrue[39m)[33m;[39m
+     [90m    |[39m                       
+       [31m[1m^[22m[39m
+     [90m 47 |[39m
+     [90m 48 |[39m         
+[36mconst[39m invalidData [33m=[39m { 
+applicantName[33m:[39m [32m"Jane"[39m 
+}[33m;[39m [90m// Missing required 
+fields[39m
+     [90m 49 |[39m         
+[36mconst[39m invalidResult [33m=[39m e
+xecutor[33m.[39mvalidateInput([32m'loan-
+approval'[39m[33m,[39m 
+invalidData)[33m;[39m[0m
+
+      at Object.toBe 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../tests/unit/WorkflowExecutor.test.
+js:46:30)
+
+  ΓùÅ WorkflowExecutor ΓÇ║ Executes happy 
+path through terminal state
+
+    Workflow 'loan-approval' not found.
+
+    [0m [90m 108 |[39m     
+[36mconst[39m workflow [33m=[39m [36mt
+his[39m[33m.[39mgetWorkflow(workflowId)
+[33m;[39m
+     [90m 109 |[39m     [36mif[39m 
+([33m![39mworkflow) {
+    [31m[1m>[22m[39m[90m 110 |[39m   
+    [36mthrow[39m [36mnew[39m 
+[33mError[39m([32m`Workflow 
+'${workflowId}' not 
+found.`[39m)[33m;[39m
+     [90m     |[39m             
+[31m[1m^[22m[39m
+     [90m 111 |[39m     }
+     [90m 112 |[39m
+     [90m 113 |[39m     [36mconst[39m 
+existingRequestId [33m=[39m 
+options[33m.[39mrequestId[33m;[39m[0m
+
+      at WorkflowExecutor.execute 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../src/engine/WorkflowExecutor.js:11
+0:13)
+      at Object.execute 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../tests/unit/WorkflowExecutor.test.
+js:65:40)
+
+  ΓùÅ WorkflowExecutor ΓÇ║ Routes to 
+manual review on failed rule
+
+    Workflow 'loan-approval' not found.
+
+    [0m [90m 108 |[39m     
+[36mconst[39m workflow [33m=[39m [36mt
+his[39m[33m.[39mgetWorkflow(workflowId)
+[33m;[39m
+     [90m 109 |[39m     [36mif[39m 
+([33m![39mworkflow) {
+    [31m[1m>[22m[39m[90m 110 |[39m   
+    [36mthrow[39m [36mnew[39m 
+[33mError[39m([32m`Workflow 
+'${workflowId}' not 
+found.`[39m)[33m;[39m
+     [90m     |[39m             
+[31m[1m^[22m[39m
+     [90m 111 |[39m     }
+     [90m 112 |[39m
+     [90m 113 |[39m     [36mconst[39m 
+existingRequestId [33m=[39m 
+options[33m.[39mrequestId[33m;[39m[0m
+
+      at WorkflowExecutor.execute 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../src/engine/WorkflowExecutor.js:11
+0:13)
+      at Object.execute 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../tests/unit/WorkflowExecutor.test.
+js:92:40)
+
+  ΓùÅ WorkflowExecutor ΓÇ║ Routes to 
+rejected on initial validation fail
+
+    Workflow 'loan-approval' not found.
+
+    [0m [90m 108 |[39m     
+[36mconst[39m workflow [33m=[39m [36mt
+his[39m[33m.[39mgetWorkflow(workflowId)
+[33m;[39m
+     [90m 109 |[39m     [36mif[39m 
+([33m![39mworkflow) {
+    [31m[1m>[22m[39m[90m 110 |[39m   
+    [36mthrow[39m [36mnew[39m 
+[33mError[39m([32m`Workflow 
+'${workflowId}' not 
+found.`[39m)[33m;[39m
+     [90m     |[39m             
+[31m[1m^[22m[39m
+     [90m 111 |[39m     }
+     [90m 112 |[39m
+     [90m 113 |[39m     [36mconst[39m 
+existingRequestId [33m=[39m 
+options[33m.[39mrequestId[33m;[39m[0m
+
+      at WorkflowExecutor.execute 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../src/engine/WorkflowExecutor.js:11
+0:13)
+      at Object.execute 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../tests/unit/WorkflowExecutor.test.
+js:105:40)
+
+  ΓùÅ WorkflowExecutor ΓÇ║ Handles 
+external dependency failure and retry
+
+    Workflow 'loan-approval' not found.
+
+    [0m [90m 108 |[39m     
+[36mconst[39m workflow [33m=[39m [36mt
+his[39m[33m.[39mgetWorkflow(workflowId)
+[33m;[39m
+     [90m 109 |[39m     [36mif[39m 
+([33m![39mworkflow) {
+    [31m[1m>[22m[39m[90m 110 |[39m   
+    [36mthrow[39m [36mnew[39m 
+[33mError[39m([32m`Workflow 
+'${workflowId}' not 
+found.`[39m)[33m;[39m
+     [90m     |[39m             
+[31m[1m^[22m[39m
+     [90m 111 |[39m     }
+     [90m 112 |[39m
+     [90m 113 |[39m     [36mconst[39m 
+existingRequestId [33m=[39m 
+options[33m.[39mrequestId[33m;[39m[0m
+
+      at WorkflowExecutor.execute 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../src/engine/WorkflowExecutor.js:11
+0:13)
+      at Object.execute 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../tests/unit/WorkflowExecutor.test.
+js:124:36)
+
+[2026-04-01T10:18:48.827Z] INFO: POST /api/requests - 201 [123ms]
+[2026-04-01T10:18:48.835Z] INFO: POST /api/requests - 400 [1ms]
+[2026-04-01T10:18:48.845Z] INFO: POST /api/requests - 201 [5ms]
+[2026-04-01T10:18:48.849Z] INFO: POST /api/requests - 201 [1ms]
+[2026-04-01T10:18:48.854Z] INFO: GET /api/requests/notfound/audit - 404 [1ms]
+FAIL tests/integration/api.test.js
+  API Integration
+    ΓêÜ POST /api/requests - Valid 
+workflow (161 ms)
+    ├ù POST /api/requests - Invalid schema 
+(5 ms)
+    ΓêÜ POST /api/requests - Idempotency 
+(13 ms)
+    ΓêÜ GET /api/requests/:id/audit (4 ms)
+
+  ΓùÅ API Integration ΓÇ║ POST 
+/api/requests - Invalid schema
+
+    expect(received).toContain(expected) 
+// indexOf
+
+    Matcher error: received value must not 
+be null nor undefined
+
+    Received has value: undefined
+
+    [0m [90m 43 |[39m             
+[33m.[39mexpect([35m400[39m)[33m;[39m
+     [90m 44 |[39m
+    [31m[1m>[22m[39m[90m 45 |[39m    
+     expect(res[33m.[39mbody[33m.[39mer
+ror[33m.[39mmessage)[33m.[39mtoContain(
+[32m'business'[39m)[33m;[39m [90m// 
+Actually not, it will contain schema 
+error[39m
+     [90m    |[39m                       
+                 [31m[1m^[22m[39m
+     [90m 46 |[39m     })[33m;[39m
+     [90m 47 |[39m
+     [90m 48 |[39m     test([32m'POST 
+/api/requests - 
+Idempotency'[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {[0m
+
+      at Object.toContain 
+(C:\Users\Pankaj\Downloads\New folder (2)..
+/../../../tests/integration/api.test.js:45:
+40)
+
+PASS tests/integration/failure.test.js
+  Failure and Retry Integration
+    ΓêÜ Retry Handler Backoff logic works 
+(349 ms)
+    ΓêÜ Circuit breaker opens after 
+multiple failures (14 ms)
+    ΓêÜ Circuit breaker resets correctly 
+(168 ms)
+
+Test Suites: 3 failed, 3 passed, 6 total
+Tests:       12 failed, 13 passed, 25 total
+Snapshots:   0 total
+Time:        2.195 s
+Ran all test suites.

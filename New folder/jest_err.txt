@@ -1,0 +1,33 @@
+FAIL tests/unit/WorkflowExecutor.test.js (5.645 s)
+  WorkflowExecutor
+    √ Loads workflows correctly (37 ms)
+    √ Validates workflow input schema (13 ms)
+    √ Executes happy path through terminal state (121 ms)
+    √ Routes to manual review on failed rule (12 ms)
+    √ Routes to rejected on initial validation fail (11 ms)
+    × Handles external dependency failure and retry (5016 ms)
+
+  ● WorkflowExecutor › Handles external dependency failure and retry
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+    [0m [90m 108 |[39m     })[33m;[39m
+     [90m 109 |[39m
+    [31m[1m>[22m[39m[90m 110 |[39m     test([32m'Handles external dependency failure and retry'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m     |[39m     [31m[1m^[22m[39m
+     [90m 111 |[39m         [36mconst[39m activeData [33m=[39m {
+     [90m 112 |[39m             applicantName[33m:[39m [32m"Jane Retry"[39m[33m,[39m
+     [90m 113 |[39m             income[33m:[39m [35m60000[39m[33m,[39m[0m
+
+      at test (C:\Users\Pankaj\Downloads\New folder (2)../../../../tests/unit/WorkflowExecutor.test.js:110:5)
+      at Object.describe (C:\Users\Pankaj\Downloads\New folder (2)../../../../tests/unit/WorkflowExecutor.test.js:9:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 passed, 6 total
+Snapshots:   0 total
+Time:        5.699 s, estimated 6 s
+Ran all test suites matching /tests\\unit\\WorkflowExecutor.test.js/i.
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.

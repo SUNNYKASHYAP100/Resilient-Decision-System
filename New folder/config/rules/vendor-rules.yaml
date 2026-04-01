@@ -1,0 +1,61 @@
+rules:
+  - id: mandatory-fields-vendor
+    name: Mandatory Vendor Fields
+    type: mandatory
+    description: "Ensures all required vendor registration fields are present"
+    fields:
+      - companyName
+      - registrationNumber
+      - annualRevenue
+      - country
+      - contactEmail
+
+  - id: revenue-threshold
+    name: Minimum Revenue Requirement
+    type: threshold
+    description: "Vendor must meet minimum annual revenue"
+    field: annualRevenue
+    operator: ">="
+    value: 100000
+    message: "Annual revenue must be at least $100,000"
+
+  - id: compliance-cert-check
+    name: Compliance Certification Check
+    type: mandatory-boolean
+    description: "Vendor must have valid compliance certification"
+    field: hasComplianceCert
+    expectedValue: true
+    message: "Valid compliance certification is required"
+
+  - id: country-sanctions-check
+    name: Country Sanctions Screening
+    type: blocklist
+    description: "Checks if vendor country is on sanctions list"
+    field: country
+    blockedValues:
+      - "North Korea"
+      - "Iran"
+      - "Syria"
+      - "Cuba"
+    message: "Vendor country is on the sanctions blocklist"
+
+  - id: financial-stability-check
+    name: Financial Stability Assessment
+    type: conditional
+    description: "Evaluates vendor financial stability based on revenue and years in business"
+    conditions:
+      - if:
+          field: annualRevenue
+          operator: ">="
+          value: 1000000
+        result: pass
+        message: "Strong financial standing"
+      - if:
+          field: annualRevenue
+          operator: ">="
+          value: 500000
+        result: pass
+        message: "Adequate financial standing"
+      - else:
+          result: fail
+          message: "Revenue below preferred threshold for vendor approval"
